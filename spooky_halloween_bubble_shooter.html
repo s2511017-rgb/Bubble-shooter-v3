@@ -1,0 +1,1486 @@
+<!-- ... existing code -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            overflow: hidden;
+            background-color: #05000a;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .font-creepster {
+            font-family: 'Creepster', cursive;
+        }
+
+        /* 驚悚陰森血紅霓虹標題 */
+        .neon-spooky-text {
+            color: #ff003c;
+            text-shadow: 0 0 12px rgba(255, 0, 60, 0.9),
+                         0 0 25px rgba(139, 0, 0, 0.9),
+                         0 0 45px rgba(255, 0, 0, 0.8),
+                         0 0 70px rgba(0, 0, 0, 0.9);
+        }
+
+        /* 陰暗血霧風遊戲板 */
+        .game-board-light {
+            background: linear-gradient(135deg, #180024 0%, #0a0012 50%, #240008 100%);
+            box-shadow: 0 0 40px rgba(255, 0, 50, 0.4), inset 0 0 35px rgba(0, 0, 0, 0.95);
+            border: 2px solid rgba(255, 0, 50, 0.5);
+        }
+
+        /* 驚悚血紅與紫黑按鈕 */
+        .btn-glow-spooky {
+            background: linear-gradient(135deg, #7f0000, #b91c1c, #dc2626);
+            box-shadow: 0 0 22px rgba(220, 38, 38, 0.7);
+            transition: all 0.3s ease;
+        }
+        .btn-glow-spooky:hover {
+            background: linear-gradient(135deg, #990000, #ff0000, #ff4d4d);
+            box-shadow: 0 0 35px rgba(255, 0, 0, 0.95);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* 驚悚詭異震動與飄浮動畫 */
+        @keyframes spookyPulse {
+            0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.6)); }
+            50% { transform: translateY(-8px) scale(1.02); filter: drop-shadow(0 0 30px rgba(255, 0, 0, 0.9)); }
+        }
+        .animate-float {
+            animation: spookyPulse 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen relative flex items-center justify-center overflow-hidden bg-black">
+
+    <!-- ==================== LANDING PAGE / SPOOKY UNIVERSE BACKGROUND ==================== -->
+    <div id="landing-page" class="absolute inset-0 z-50 flex flex-col justify-between items-center p-6 text-white transition-opacity duration-700 bg-black">
+        <!-- Interactive Halloween Starfield Canvas with pointer-events-none to prevent blocking clicks -->
+        <canvas id="space-canvas" class="absolute inset-0 z-0 w-full h-full pointer-events-none"></canvas>
+
+        <div class="absolute inset-0 z-10 bg-radial pointer-events-none" style="background: radial-gradient(circle at center, transparent 15%, rgba(5, 0, 10, 0.92) 100%);"></div>
+
+        <!-- Top Header Controls -->
+        <div class="relative z-30 w-full max-w-5xl flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-red-950/60 border border-red-600/60 flex items-center justify-center backdrop-blur-md shadow-lg shadow-red-950/50">
+                    <span class="text-xl">💀</span>
+                </div>
+                <span class="font-orbitron font-bold tracking-widest text-sm text-red-500 uppercase drop-shadow-[0_0_8px_rgba(255,0,0,0.8)]">3D Nightmare Horror Realm</span>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <button id="sound-toggle-btn" class="p-3 rounded-xl bg-red-950/70 border border-red-600/50 hover:border-red-400 text-red-400 transition-all backdrop-blur-md cursor-pointer">
+                    <i id="sound-icon" data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+                <button id="info-btn" class="p-3 rounded-xl bg-red-950/70 border border-red-600/50 hover:border-red-400 text-red-400 transition-all backdrop-blur-md cursor-pointer">
+                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Title & Landing CTA -->
+        <div class="relative z-30 text-center my-auto flex flex-col items-center max-w-2xl px-4 animate-float">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-950/80 border border-red-600/80 text-red-400 text-xs font-semibold uppercase tracking-wider mb-6 backdrop-blur-md shadow-lg shadow-red-900/50">
+                <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+                ⚠️ 警告：詛咒深淵與血紅夢魘 🩸
+            </div>
+
+            <h1 class="font-creepster text-6xl md:text-8xl lg:text-9xl tracking-wider mb-4 neon-spooky-text">
+                3D NIGHTMARE POP
+            </h1>
+            <p class="text-red-200/90 text-base md:text-lg mb-8 max-w-lg font-light leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                闖入被詛咒的 3D 惡夢維度！發射驚悚血眼 👁️、邪惡南瓜 🎃 與骷髏頭，在陰森暗黑世界中引爆死寂！
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto relative z-40">
+                <button id="start-game-btn" class="w-full sm:w-auto px-10 py-4 rounded-xl font-orbitron font-bold text-lg text-white uppercase tracking-wider btn-glow-spooky flex items-center justify-center gap-3 group cursor-pointer">
+                    <span>進入詛咒派對</span>
+                    <span class="text-xl group-hover:scale-125 transition-transform">💀</span>
+                </button>
+            </div>
+
+            <div class="mt-8 flex items-center gap-6 px-6 py-3 rounded-2xl bg-black/80 border border-red-900/60 backdrop-blur-md text-sm shadow-xl">
+                <div class="flex items-center gap-2 text-red-400">
+                    <i data-lucide="trophy" class="w-4 h-4"></i>
+                    <span class="text-gray-400">最高屠戮紀錄:</span>
+                    <span id="landing-highscore" class="font-orbitron font-bold text-red-500">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative z-30 text-xs text-red-500/70 font-mono tracking-widest uppercase flex items-center gap-2">
+            <span>🩸 3D Terror Engine</span>
+            <span>•</span>
+            <span>瞄準並發射惡夢泡泡 👁️</span>
+        </div>
+    </div>
+
+    <!-- ==================== INSTRUCTIONS MODAL ==================== -->
+    <div id="instructions-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-lg flex items-center justify-center p-4 hidden transition-opacity duration-300">
+        <div class="bg-black border border-red-700/60 rounded-2xl p-6 md:p-8 max-w-md w-full text-white shadow-2xl relative">
+            <button id="close-instructions" class="absolute top-4 right-4 text-red-500 hover:text-white p-1">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <h2 class="font-creepster text-3xl text-red-600 mb-4 flex items-center gap-2 tracking-wide">
+                <span>🩸</span> 詛咒規則
+            </h2>
+
+            <div class="space-y-4 text-sm text-gray-300">
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-red-950/30 border border-red-900/50">
+                    <div class="p-2 rounded-lg bg-red-900/40 text-red-400"><i data-lucide="target" class="w-5 h-5"></i></div>
+                    <div>
+                        <h4 class="font-semibold text-white">急速血眼發射</h4>
+                        <p class="text-xs text-gray-400">滑鼠或觸控瞄準，發射極速 3D 驚悚眼球與詛咒符號！</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-red-950/30 border border-red-900/50">
+                    <div class="p-2 rounded-lg bg-red-900/40 text-red-400"><span>👁️</span></div>
+                    <div>
+                        <h4 class="font-semibold text-white">消除 3 個以上詛咒球</h4>
+                        <p class="text-xs text-gray-400">串聯 3 個相同的恐怖標籤，撕裂並粉碎惡夢粒子！</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="got-it-btn" class="w-full mt-6 py-3 rounded-xl btn-glow-spooky font-orbitron font-bold text-white uppercase text-sm">
+                開始屠戮
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN GAME INTERFACE (3D Three.js Container) ==================== -->
+    <div id="game-container" class="relative z-30 w-full max-w-2xl h-full max-h-[920px] flex flex-col justify-between p-2 sm:p-4 hidden">
+        
+        <!-- Game Header -->
+        <div class="w-full bg-black/90 border border-red-700/50 rounded-2xl p-3 mb-2 flex items-center justify-between text-white backdrop-blur-md shadow-lg shadow-red-950/30">
+            <div class="flex items-center gap-3">
+                <button id="back-to-menu-btn" class="p-2 rounded-xl bg-red-950/60 hover:bg-red-900/60 text-red-400 border border-red-700/50 transition-all">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <div>
+                    <h2 class="font-orbitron font-extrabold text-lg md:text-xl text-red-500 drop-shadow-[0_0_10px_rgba(255,0,0,0.9)] leading-tight flex items-center gap-1.5">
+                        <span>🩸</span> 3D NIGHTMARE POP
+                    </h2>
+                    <div class="flex items-center gap-2 text-xs text-red-400 font-mono">
+                        <span>STAGE <span id="level-display" class="font-bold text-red-500">1</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <div class="text-[10px] uppercase font-mono text-red-400/70 tracking-wider">Score</div>
+                    <div id="score-display" class="font-orbitron font-bold text-xl text-red-500">0</div>
+                </div>
+                <div class="text-right border-l border-red-900/80 pl-3">
+                    <div class="text-[10px] uppercase font-mono text-red-400/70 tracking-wider">Best</div>
+                    <div id="game-highscore" class="font-orbitron font-bold text-base text-yellow-500">0</div>
+                </div>
+                <button id="pause-btn" class="p-2 rounded-xl bg-red-950/60 hover:bg-red-900/60 text-red-400 border border-red-700/50 transition-all">
+                    <i data-lucide="pause" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3D THREE.JS CONTAINER BOARD -->
+        <div id="three-container" class="relative flex-1 w-full rounded-2xl overflow-hidden game-board-light flex flex-col justify-between items-center shadow-2xl">
+            <!-- Danger Line Warning -->
+            <div id="danger-warning" class="absolute bottom-20 left-0 right-0 py-1 bg-red-600/40 border-y border-red-500/80 text-center text-red-500 font-orbitron text-xs font-bold tracking-widest hidden animate-pulse pointer-events-none z-10">
+                ⚠️ 警告：詛咒泡泡即將越界！ 🩸
+            </div>
+
+            <!-- Bottom Control Panel -->
+            <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none flex items-end justify-between px-6 pb-4 z-10">
+                <button id="swap-btn" class="pointer-events-auto flex flex-col items-center gap-1 p-2.5 rounded-xl bg-red-950/90 border border-red-700/60 text-red-300 hover:bg-red-900/90 active:scale-95 transition-all shadow-md">
+                    <i data-lucide="repeat" class="w-4 h-4"></i>
+                    <span class="text-[9px] font-orbitron font-bold uppercase">交換詛咒</span>
+                </button>
+
+                <div class="flex flex-col items-center bg-black/90 px-4 py-1.5 rounded-xl border border-red-800/50 backdrop-blur-sm">
+                    <span class="text-[9px] font-mono text-red-400 uppercase">詛咒逼近</span>
+                    <div class="flex items-center gap-1 mt-1" id="drop-indicator-dots"></div>
+                </div>
+
+                <button id="in-game-sound-btn" class="pointer-events-auto p-2.5 rounded-xl bg-red-950/90 border border-red-700/60 text-red-400 hover:bg-red-900/90 active:scale-95 transition-all shadow-md">
+                    <i id="in-game-sound-icon" data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== OVERLAY: GAME OVER / VICTORY ==================== -->
+    <div id="game-over-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="bg-black border border-red-600 rounded-3xl p-8 max-w-sm w-full text-center text-white shadow-2xl relative animate-float">
+            <div id="modal-icon-container" class="w-20 h-20 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-red-950/60 text-red-500 border border-red-600/70 shadow-lg shadow-red-950">
+                <span id="modal-spooky-icon" class="text-4xl">💀</span>
+            </div>
+
+            <h2 id="modal-title" class="font-creepster font-black text-4xl mb-1 text-red-600 tracking-wider drop-shadow-[0_0_10px_rgba(255,0,0,0.8)]">BLOOD CURSE!</h2>
+            <p id="modal-subtitle" class="text-gray-400 text-sm mb-6">已被詛咒深淵吞噬...</p>
+
+            <div class="bg-red-950/40 rounded-2xl p-4 border border-red-900/60 mb-6 space-y-3">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-gray-400">最終得分</span>
+                    <span id="modal-final-score" class="font-orbitron font-bold text-xl text-red-500">0</span>
+                </div>
+                <div class="flex justify-between items-center text-sm border-t border-red-900/60 pt-2">
+                    <span class="text-gray-400">最高屠戮紀錄</span>
+                    <span id="modal-best-score" class="font-orbitron font-bold text-lg text-yellow-500">0</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button id="modal-restart-btn" class="w-full py-3.5 rounded-xl btn-glow-spooky font-orbitron font-bold text-white uppercase text-sm tracking-wider flex items-center justify-center gap-2">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 重啟詛咒
+                </button>
+                <button id="modal-menu-btn" class="w-full py-3.5 rounded-xl bg-red-950 hover:bg-red-900 border border-red-800 font-orbitron font-bold text-gray-300 hover:text-white uppercase text-xs tracking-wider">
+                    逃離深淵
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT CODE PLACEMENT -->
+        // Background canvas dark red starfield and eerie fog effect
+        function drawSpaceBackground() {
+            sCtx.fillStyle = '#05000a';
+            sCtx.fillRect(0, 0, spaceCanvas.width, spaceCanvas.height);
+
+            stars.forEach(s => {
+                s.alpha += s.speed;
+                if (s.alpha > 1 || s.alpha < 0) s.speed = -s.speed;
+                sCtx.beginPath();
+                sCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                sCtx.fillStyle = `rgba(255, 30, 30, ${Math.abs(s.alpha)})`;
+                sCtx.fill();
+            });
+            requestAnimationFrame(drawSpaceBackground);
+        }
+        window.addEventListener('resize', resizeSpaceCanvas);
+        resizeSpaceCanvas();
+        drawSpaceBackground();
+
+        // ==================== THREE.JS 3D ENGINE & GAME LOGIC ====================
+        // 驚悚主題圖案（血眼 👁️, 邪惡南瓜 🎃, 骷髏 💀, 吸血蝙蝠 🦇, 幽靈 👻）
+        const BUBBLE_TYPES = [
+            { id: 0, name: 'Eyeball', icon: '👁️', color: 0xdc2626 },
+            { id: 1, name: 'EvilPumpkin', icon: '🎃', color: 0xea580c },
+            { id: 2, name: 'Skull', icon: '💀', color: 0x94a3b8 },
+            { id: 3, name: 'VampireBat', icon: '🦇', color: 0x16a34a },
+            { id: 4, name: 'TerrorGhost', icon: '👻', color: 0x9333ea }
+        ];
+        const BOMB_TYPE = { id: 99, name: 'Blood Bomb', icon: '💥', color: 0x7f1d1d };
+        const RAINBOW_TYPE = { id: 100, name: 'Demonic Orb', icon: '🔮', color: 0x9333ea };
+
+        lucide.createIcons();
+
+        // Safe DOM element references
+        const landingPage = document.getElementById('landing-page');
+        const gameContainer = document.getElementById('game-container');
+        const instructionsModal = document.getElementById('instructions-modal');
+
+        // --- AUDIO SYNTHESIZER ---
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+            }
+
+            playShoot() {
+                if (this.muted || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(700, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(120, this.ctx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.12);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.12);
+            }
+
+            playPop() {
+                if (this.muted || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(950, this.ctx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.08);
+            }
+
+            playBomb() {
+                if (this.muted || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(25, this.ctx.currentTime + 0.35);
+                gain.gain.setValueAtTime(0.45, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.35);
+            }
+
+            playWin() {
+                if (this.muted || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                [392, 493.88, 587.33, 783.99].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.2, now + i * 0.1);
+                    gain.gain.linearRampToValueAtTime(0.01, now + i * 0.1 + 0.3);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.1);
+                    osc.stop(now + i * 0.1 + 0.3);
+                });
+            }
+
+            playGameOver() {
+                if (this.muted || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                [250, 210, 170, 120].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.2, now + i * 0.15);
+                    gain.gain.linearRampToValueAtTime(0.01, now + i * 0.15 + 0.3);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.15);
+                    osc.stop(now + i * 0.15 + 0.3);
+                });
+            }
+        }
+        const audio = new SoundFX();
+
+        // --- BACKGROUND CANVAS STARFIELD ---
+        const spaceCanvas = document.getElementById('space-canvas');
+        const sCtx = spaceCanvas.getContext('2d');
+        let stars = [];
+        function resizeSpaceCanvas() {
+            spaceCanvas.width = window.innerWidth;
+            spaceCanvas.height = window.innerHeight;
+            stars = [];
+            const count = Math.floor((spaceCanvas.width * spaceCanvas.height) / 3500);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * spaceCanvas.width,
+                    y: Math.random() * spaceCanvas.height,
+                    radius: Math.random() * 1.5 + 0.5,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.02 + 0.005
+                });
+            }
+        }
+
+        // Background canvas background fill update for cute party atmosphere
+        function drawSpaceBackground() {
+            sCtx.fillStyle = '#1a0b2e';
+            sCtx.fillRect(0, 0, spaceCanvas.width, spaceCanvas.height);
+
+            stars.forEach(s => {
+                s.alpha += s.speed;
+                if (s.alpha > 1 || s.alpha < 0) s.speed = -s.speed;
+                sCtx.beginPath();
+                sCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                sCtx.fillStyle = `rgba(244, 232, 255, ${Math.abs(s.alpha)})`;
+                sCtx.fill();
+            });
+            requestAnimationFrame(drawSpaceBackground);
+        }
+        window.addEventListener('resize', resizeSpaceCanvas);
+        resizeSpaceCanvas();
+        drawSpaceBackground();
+
+        // ==================== THREE.JS 3D ENGINE & GAME LOGIC ====================
+        // 可愛萬聖節主題圖案（南瓜 🎃, 萌幽靈 👻, 糖果 🍬, 小蝙蝠 🦇, 魔法帽 🎩）
+        const BUBBLE_TYPES = [
+            { id: 0, name: 'Pumpkin', icon: '🎃', color: 0xf97316 },
+            { id: 1, name: 'Ghost', icon: '👻', color: 0x38bdf8 },
+            { id: 2, name: 'Candy', icon: '🍬', color: 0xec4899 },
+            { id: 3, name: 'Bat', icon: '🦇', color: 0x22c55e },
+            { id: 4, name: 'WitchHat', icon: '🎩', color: 0xa855f7 }
+        ];
+        const BOMB_TYPE = { id: 99, name: 'Party Bomb', icon: '💥', color: 0xfacc15 };
+        const RAINBOW_TYPE = { id: 100, name: 'Magic Star', icon: '🔮', color: 0x38bdf8 };
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Font - Orbitron & Creepster / Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            overflow: hidden;
+            background-color: #0c0518;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .font-creepster {
+            font-family: 'Creepster', cursive;
+        }
+
+        /* Neon Halloween Blue/Purple/Orange Title Effect */
+        .neon-spooky-text {
+            color: #00e5ff;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.8),
+                         0 0 22px rgba(168, 85, 247, 0.9),
+                         0 0 35px rgba(249, 115, 22, 0.9);
+        }
+
+        /* Sci-Fi Eerie Halloween Light Board Background */
+        .game-board-light {
+            background: linear-gradient(135deg, #fdf4ff 0%, #f3e8ff 50%, #fae8ff 100%);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.35), inset 0 0 25px rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(168, 85, 247, 0.5);
+        }
+
+        /* Spooky Button Glows */
+        .btn-glow-spooky {
+            background: linear-gradient(135deg, #7e22ce, #9333ea, #c084fc);
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.6);
+            transition: all 0.3s ease;
+        }
+        .btn-glow-spooky:hover {
+            background: linear-gradient(135deg, #ea580c, #f97316, #fb923c);
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.85);
+            transform: translateY(-2px);
+        }
+
+        /* Floating Spooky Keyframes */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen relative flex items-center justify-center overflow-hidden">
+
+    <!-- ==================== LANDING PAGE / SPOOKY UNIVERSE BACKGROUND ==================== -->
+    <div id="landing-page" class="absolute inset-0 z-50 flex flex-col justify-between items-center p-6 text-white transition-opacity duration-700">
+        <!-- Interactive Halloween Starfield Canvas -->
+        <canvas id="space-canvas" class="absolute inset-0 z-0 w-full h-full"></canvas>
+
+        <div class="absolute inset-0 z-10 bg-radial pointer-events-none" style="background: radial-gradient(circle at center, transparent 25%, rgba(12, 5, 24, 0.88) 100%);"></div>
+
+        <!-- Top Header Controls -->
+        <div class="relative z-20 w-full max-w-5xl flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-purple-900/40 border border-purple-400/50 flex items-center justify-center backdrop-blur-md">
+                    <span class="text-xl">🎃</span>
+                </div>
+                <span class="font-orbitron font-bold tracking-widest text-sm text-purple-300 uppercase">3D Astra Halloween Realm</span>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <button id="sound-toggle-btn" class="p-3 rounded-xl bg-slate-900/70 border border-purple-500/40 hover:border-orange-400/80 text-cyan-300 transition-all backdrop-blur-md">
+                    <i id="sound-icon" data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+                <button id="info-btn" class="p-3 rounded-xl bg-slate-900/70 border border-purple-500/40 hover:border-orange-400/80 text-cyan-300 transition-all backdrop-blur-md">
+                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Title & Landing CTA -->
+        <div class="relative z-20 text-center my-auto flex flex-col items-center max-w-2xl px-4 animate-float">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/70 border border-orange-500/50 text-orange-300 text-xs font-semibold uppercase tracking-wider mb-6 backdrop-blur-md shadow-lg shadow-orange-500/10">
+                <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+                🎃 3D Halloween Cosmic Dimension 👻
+            </div>
+
+            <h1 class="font-creepster text-6xl md:text-8xl lg:text-9xl tracking-wider mb-2 neon-spooky-text">
+                3D BUBBLE SHOOTER
+            </h1>
+            <p class="text-purple-200/90 text-base md:text-lg mb-8 max-w-lg font-light leading-relaxed">
+                Step into the 3D haunted matrix! Launch illuminated 3D Halloween orbs with rapid-fire speed and smooth orbit camera controls.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                <button id="start-game-btn" class="w-full sm:w-auto px-10 py-4 rounded-xl font-orbitron font-bold text-lg text-white uppercase tracking-wider btn-glow-spooky flex items-center justify-center gap-3 group">
+                    <span>Enter 3D Arena</span>
+                    <span class="text-xl group-hover:scale-125 transition-transform">🔮</span>
+                </button>
+            </div>
+
+            <div class="mt-8 flex items-center gap-6 px-6 py-3 rounded-2xl bg-slate-950/70 border border-purple-500/30 backdrop-blur-md text-sm">
+                <div class="flex items-center gap-2 text-yellow-400">
+                    <i data-lucide="trophy" class="w-4 h-4"></i>
+                    <span class="text-slate-400">Record:</span>
+                    <span id="landing-highscore" class="font-orbitron font-bold text-white">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative z-20 text-xs text-purple-300/50 font-mono tracking-widest uppercase flex items-center gap-2">
+            <span>🕷️ 3D Three.js Engine Ready</span>
+            <span>•</span>
+            <span>Drag / Mouse to Aim 🎃</span>
+        </div>
+    </div>
+
+    <!-- ==================== INSTRUCTIONS MODAL ==================== -->
+    <div id="instructions-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-lg flex items-center justify-center p-4 hidden transition-opacity duration-300">
+        <div class="bg-slate-950 border border-purple-500/50 rounded-2xl p-6 md:p-8 max-w-md w-full text-white shadow-2xl relative">
+            <button id="close-instructions" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <h2 class="font-creepster text-3xl text-orange-400 mb-4 flex items-center gap-2 tracking-wide">
+                <span>🧙‍♀️</span> 3D Spooky Guide
+            </h2>
+
+            <div class="space-y-4 text-sm text-slate-300">
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-purple-950/40 border border-purple-800/40">
+                    <div class="p-2 rounded-lg bg-orange-500/20 text-orange-300"><i data-lucide="target" class="w-5 h-5"></i></div>
+                    <div>
+                        <h4 class="font-semibold text-white">Aiming & Firing</h4>
+                        <p class="text-xs text-slate-400">Move your pointer across the 3D board to position the shooter line. Click or tap to launch high-speed 3D orbs!</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-purple-950/40 border border-purple-800/40">
+                    <div class="p-2 rounded-lg bg-purple-500/20 text-purple-300"><span>🎃</span></div>
+                    <div>
+                        <h4 class="font-semibold text-white">Match 3 Orbs</h4>
+                        <p class="text-xs text-slate-400">Match 3 or more identical 3D Halloween icons to trigger 3D explosion particle effects!</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="got-it-btn" class="w-full mt-6 py-3 rounded-xl btn-glow-spooky font-orbitron font-bold text-white uppercase text-sm">
+                Enter 3D Arena
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN GAME INTERFACE (3D Three.js Container) ==================== -->
+    <div id="game-container" class="relative z-30 w-full max-w-2xl h-full max-h-[920px] flex flex-col justify-between p-2 sm:p-4 hidden">
+        
+        <!-- Game Header -->
+        <div class="w-full bg-slate-950/90 border border-purple-500/40 rounded-2xl p-3 mb-2 flex items-center justify-between text-white backdrop-blur-md shadow-lg">
+            <div class="flex items-center gap-3">
+                <button id="back-to-menu-btn" class="p-2 rounded-xl bg-purple-950/60 hover:bg-purple-900/60 text-cyan-300 border border-purple-500/40 transition-all">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <div>
+                    <h2 class="font-orbitron font-extrabold text-lg md:text-xl text-cyan-400 drop-shadow-[0_0_10px_rgba(6,182,212,0.8)] leading-tight flex items-center gap-1.5">
+                        <span>🎃</span> 3D SPOOKY BUBBLE SHOOTER
+                    </h2>
+                    <div class="flex items-center gap-2 text-xs text-purple-300 font-mono">
+                        <span>STAGE <span id="level-display" class="font-bold text-orange-400">1</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <div class="text-[10px] uppercase font-mono text-purple-300/70 tracking-wider">Score</div>
+                    <div id="score-display" class="font-orbitron font-bold text-xl text-orange-400">0</div>
+                </div>
+                <div class="text-right border-l border-purple-900/80 pl-3">
+                    <div class="text-[10px] uppercase font-mono text-purple-300/70 tracking-wider">Best</div>
+                    <div id="game-highscore" class="font-orbitron font-bold text-base text-yellow-400">0</div>
+                </div>
+                <button id="pause-btn" class="p-2 rounded-xl bg-purple-950/60 hover:bg-purple-900/60 text-cyan-300 border border-purple-500/40 transition-all">
+                    <i data-lucide="pause" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3D THREE.JS CONTAINER BOARD -->
+        <div id="three-container" class="relative flex-1 w-full rounded-2xl overflow-hidden game-board-light flex flex-col justify-between items-center shadow-2xl">
+            <!-- Canvas is attached by ThreeJS engine -->
+            <div id="danger-warning" class="absolute bottom-20 left-0 right-0 py-1 bg-red-600/30 border-y border-red-500/50 text-center text-red-700 font-orbitron text-xs font-bold tracking-widest hidden animate-pulse pointer-events-none z-10">
+                ⚠️ WARNING: 3D HAUNTED PERIMETER BREACH! 👻
+            </div>
+
+            <!-- Bottom Control Panel -->
+            <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent pointer-events-none flex items-end justify-between px-6 pb-4 z-10">
+                <button id="swap-btn" class="pointer-events-auto flex flex-col items-center gap-1 p-2.5 rounded-xl bg-purple-950/90 border border-purple-500/50 text-orange-300 hover:bg-purple-900/80 active:scale-95 transition-all shadow-md">
+                    <i data-lucide="repeat" class="w-4 h-4"></i>
+                    <span class="text-[9px] font-orbitron font-bold uppercase">Swap Orb</span>
+                </button>
+
+                <div class="flex flex-col items-center bg-slate-950/80 px-4 py-1.5 rounded-xl border border-purple-500/40 backdrop-blur-sm">
+                    <span class="text-[9px] font-mono text-purple-300 uppercase">Spooky Drop</span>
+                    <div class="flex items-center gap-1 mt-1" id="drop-indicator-dots"></div>
+                </div>
+
+                <button id="in-game-sound-btn" class="pointer-events-auto p-2.5 rounded-xl bg-purple-950/90 border border-purple-500/50 text-cyan-300 hover:bg-purple-900/80 active:scale-95 transition-all shadow-md">
+                    <i id="in-game-sound-icon" data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== OVERLAY: GAME OVER / VICTORY ==================== -->
+    <div id="game-over-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-950 border border-purple-500/60 rounded-3xl p-8 max-w-sm w-full text-center text-white shadow-2xl relative animate-float">
+            <div id="modal-icon-container" class="w-20 h-20 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-purple-900/30 text-orange-400 border border-purple-500/50">
+                <span id="modal-spooky-icon" class="text-4xl">🎃</span>
+            </div>
+
+            <h2 id="modal-title" class="font-creepster font-black text-4xl mb-1 text-orange-400 tracking-wider">3D HAUNTED VICTORY!</h2>
+            <p id="modal-subtitle" class="text-purple-300 text-sm mb-6">Spooky 3D matrix cleared!</p>
+
+            <div class="bg-purple-950/60 rounded-2xl p-4 border border-purple-800/60 mb-6 space-y-3">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-slate-400">Final Score</span>
+                    <span id="modal-final-score" class="font-orbitron font-bold text-xl text-orange-400">0</span>
+                </div>
+                <div class="flex justify-between items-center text-sm border-t border-purple-900/60 pt-2">
+                    <span class="text-slate-400">Best Score</span>
+                    <span id="modal-best-score" class="font-orbitron font-bold text-lg text-yellow-400">0</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button id="modal-restart-btn" class="w-full py-3.5 rounded-xl btn-glow-spooky font-orbitron font-bold text-white uppercase text-sm tracking-wider flex items-center justify-center gap-2">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Play Again
+                </button>
+                <button id="modal-menu-btn" class="w-full py-3.5 rounded-xl bg-purple-950 hover:bg-purple-900 border border-purple-700 font-orbitron font-bold text-slate-300 hover:text-white uppercase text-xs tracking-wider">
+                    Main Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        lucide.createIcons();
+
+        // Safe DOM element references
+        const landingPage = document.getElementById('landing-page');
+        const gameContainer = document.getElementById('game-container');
+        const instructionsModal = document.getElementById('instructions-modal');
+
+        // --- AUDIO SYNTHESIZER ---
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+            }
+
+            playShoot() {
+                if (this.muted || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(700, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(120, this.ctx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.12);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.12);
+            }
+
+            playPop() {
+                if (this.muted || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(950, this.ctx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.08);
+            }
+
+            playBomb() {
+                if (this.muted || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(25, this.ctx.currentTime + 0.35);
+                gain.gain.setValueAtTime(0.45, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.35);
+            }
+
+            playWin() {
+                if (this.muted || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                [392, 493.88, 587.33, 783.99].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.2, now + i * 0.1);
+                    gain.gain.linearRampToValueAtTime(0.01, now + i * 0.1 + 0.3);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.1);
+                    osc.stop(now + i * 0.1 + 0.3);
+                });
+            }
+
+            playGameOver() {
+                if (this.muted || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                [250, 210, 170, 120].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.2, now + i * 0.15);
+                    gain.gain.linearRampToValueAtTime(0.01, now + i * 0.15 + 0.3);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.15);
+                    osc.stop(now + i * 0.15 + 0.3);
+                });
+            }
+        }
+        const audio = new SoundFX();
+
+        // --- BACKGROUND CANVAS STARFIELD ---
+        const spaceCanvas = document.getElementById('space-canvas');
+        const sCtx = spaceCanvas.getContext('2d');
+        let stars = [];
+        function resizeSpaceCanvas() {
+            spaceCanvas.width = window.innerWidth;
+            spaceCanvas.height = window.innerHeight;
+            stars = [];
+            const count = Math.floor((spaceCanvas.width * spaceCanvas.height) / 3500);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * spaceCanvas.width,
+                    y: Math.random() * spaceCanvas.height,
+                    radius: Math.random() * 1.5 + 0.5,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.02 + 0.005
+                });
+            }
+        }
+        function drawSpaceBackground() {
+            sCtx.fillStyle = '#05000a';
+            sCtx.fillRect(0, 0, spaceCanvas.width, spaceCanvas.height);
+
+            stars.forEach(s => {
+                s.alpha += s.speed;
+                if (s.alpha > 1 || s.alpha < 0) s.speed = -s.speed;
+                sCtx.beginPath();
+                sCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                sCtx.fillStyle = `rgba(255, 30, 30, ${Math.abs(s.alpha)})`;
+                sCtx.fill();
+            });
+            requestAnimationFrame(drawSpaceBackground);
+        }
+        window.addEventListener('resize', resizeSpaceCanvas);
+        resizeSpaceCanvas();
+        drawSpaceBackground();
+
+        // ==================== THREE.JS 3D ENGINE & GAME LOGIC ====================
+        const BUBBLE_TYPES = [
+            { id: 0, name: 'Eyeball', icon: '👁️', color: 0xdc2626 },
+            { id: 1, name: 'EvilPumpkin', icon: '🎃', color: 0xea580c },
+            { id: 2, name: 'Skull', icon: '💀', color: 0x94a3b8 },
+            { id: 3, name: 'VampireBat', icon: '🦇', color: 0x16a34a },
+            { id: 4, name: 'TerrorGhost', icon: '👻', color: 0x9333ea }
+        ];
+        const BOMB_TYPE = { id: 99, name: 'Blood Bomb', icon: '💥', color: 0x7f1d1d };
+        const RAINBOW_TYPE = { id: 100, name: 'Demonic Orb', icon: '🔮', color: 0x9333ea };
+
+        const GRID_ROWS = 12;
+        const GRID_COLS = 8;
+        const BUBBLE_RADIUS_3D = 1.0;
+        const ROW_HEIGHT_3D = BUBBLE_RADIUS_3D * Math.sqrt(3);
+        const BOARD_WIDTH_3D = (GRID_COLS + 0.5) * (BUBBLE_RADIUS_3D * 2);
+
+        let scene, camera, renderer, raycaster;
+        let grid = [];
+        let activeBubble = null;
+        let nextBubble = null;
+        let activeMesh = null;
+        let nextMesh = null;
+        let cannonGroup, trajectoryLine;
+        let particles3D = [];
+        
+        let score = 0;
+        let highScore = parseInt(localStorage.getItem('spooky_pop_highscore') || '0');
+        let level = 1;
+        let missedShots = 0;
+        const MAX_MISSED_SHOTS = 5;
+        let isShooting = false;
+        let isPaused = false;
+        let isGameOver = false;
+
+        const container3D = document.getElementById('three-container');
+        const scoreDisplay = document.getElementById('score-display');
+        const gameHighscore = document.getElementById('game-highscore');
+        const landingHighscore = document.getElementById('landing-highscore');
+        const levelDisplay = document.getElementById('level-display');
+        const dangerWarning = document.getElementById('danger-warning');
+        const gameOverModal = document.getElementById('game-over-modal');
+
+        landingHighscore.textContent = highScore.toLocaleString();
+        gameHighscore.textContent = highScore.toLocaleString();
+
+        // Canvas / Texture Generator for 3D Orbs with Emoji Icons
+        function createOrbTexture(type) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createRadialGradient(80, 80, 10, 128, 128, 120);
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.3, '#' + type.color.toString(16).padStart(6, '0'));
+            grad.addColorStop(1, '#000000');
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(128, 128, 120, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.font = '100px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(type.icon, 128, 128);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.needsUpdate = true;
+            return texture;
+        }
+
+        function initThreeJS() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0c0114);
+
+            const aspect = container3D.clientWidth / container3D.clientHeight;
+            camera = new THREE.PerspectiveCamera(50, aspect, 0.1, 1000);
+            camera.position.set(0, 0, 26);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container3D.clientWidth, container3D.clientHeight);
+            renderer.shadowMap.enabled = true;
+            container3D.appendChild(renderer.domElement);
+
+            raycaster = new THREE.Raycaster();
+
+            // Dark Horror Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xff003c, 0.9);
+            dirLight.position.set(10, 20, 15);
+            dirLight.castShadow = true;
+            scene.add(dirLight);
+
+            const bloodPointLight = new THREE.PointLight(0xff0000, 1.5, 50);
+            bloodPointLight.position.set(0, -10, 10);
+            scene.add(bloodPointLight);
+
+            // Create Shooter Cannon Group
+            cannonGroup = new THREE.Group();
+            cannonGroup.position.set(0, -11, 0);
+            scene.add(cannonGroup);
+
+            const cannonGeo = new THREE.CylinderGeometry(0.6, 1.2, 3, 16);
+            const cannonMat = new THREE.MeshPhongMaterial({ color: 0x7f1d1d, specular: 0xff0000, shininess: 50 });
+            const cannonMesh = new THREE.Mesh(cannonGeo, cannonMat);
+            cannonMesh.position.y = 1.5;
+            cannonGroup.add(cannonMesh);
+
+            // Trajectory Line Geometry (Blood Red)
+            const lineMat = new THREE.LineDashedMaterial({ color: 0xff003c, dashSize: 0.5, gapSize: 0.3 });
+            const lineGeo = new THREE.BufferGeometry().setFromPoints([
+                new THREE.Vector3(0, 0, 0),
+                new THREE.Vector3(0, 15, 0)
+            ]);
+            trajectoryLine = new THREE.Line(lineGeo, lineMat);
+            trajectoryLine.computeLineDistances();
+            cannonGroup.add(trajectoryLine);
+
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        function onWindowResize() {
+            if (!camera || !renderer) return;
+            const w = container3D.clientWidth;
+            const h = container3D.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        }
+
+        function createBubbleMesh(type) {
+            const geo = new THREE.SphereGeometry(BUBBLE_RADIUS_3D, 32, 32);
+            const mat = new THREE.MeshStandardMaterial({
+                map: createOrbTexture(type),
+                roughness: 0.2,
+                metalness: 0.1
+            });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.castShadow = true;
+            return mesh;
+        }
+
+        function getGrid3DPos(r, c) {
+            const isOdd = r % 2 === 1;
+            const startX = -BOARD_WIDTH_3D / 2 + BUBBLE_RADIUS_3D * 1.5;
+            const x = startX + (isOdd ? BUBBLE_RADIUS_3D : 0) + c * (BUBBLE_RADIUS_3D * 2);
+            const y = 10 - r * ROW_HEIGHT_3D;
+            return { x, y, z: 0 };
+        }
+
+        function initGrid() {
+            grid.forEach(row => {
+                if (row) row.forEach(b => { if (b && b.mesh) scene.remove(b.mesh); });
+            });
+
+            grid = [];
+            for (let r = 0; r < GRID_ROWS; r++) {
+                grid[r] = [];
+                const cols = r % 2 === 1 ? GRID_COLS - 1 : GRID_COLS;
+                for (let c = 0; c < cols; c++) {
+                    if (r < 5) {
+                        const randomType = BUBBLE_TYPES[Math.floor(Math.random() * BUBBLE_TYPES.length)];
+                        const pos = getGrid3DPos(r, c);
+                        const mesh = createBubbleMesh(randomType);
+                        mesh.position.set(pos.x, pos.y, pos.z);
+                        scene.add(mesh);
+                        grid[r][c] = { row: r, col: c, x: pos.x, y: pos.y, type: randomType, mesh: mesh };
+                    } else {
+                        grid[r][c] = null;
+                    }
+                }
+            }
+        }
+
+        function generateRandomType() {
+            const rand = Math.random();
+            if (rand < 0.04) return BOMB_TYPE;
+            if (rand < 0.08) return RAINBOW_TYPE;
+            return BUBBLE_TYPES[Math.floor(Math.random() * BUBBLE_TYPES.length)];
+        }
+
+        function resetShooterBubbles() {
+            if (activeMesh) scene.remove(activeMesh);
+            if (nextMesh) scene.remove(nextMesh);
+
+            if (!nextBubble) {
+                nextBubble = { type: generateRandomType() };
+            }
+
+            activeBubble = { type: nextBubble.type, x: 0, y: -11, vx: 0, vy: 0, isMoving: false };
+            nextBubble = { type: generateRandomType() };
+
+            activeMesh = createBubbleMesh(activeBubble.type);
+            activeMesh.position.set(0, -11, 0);
+            scene.add(activeMesh);
+
+            nextMesh = createBubbleMesh(nextBubble.type);
+            nextMesh.scale.set(0.6, 0.6, 0.6);
+            nextMesh.position.set(-5, -11.5, 0);
+            scene.add(nextMesh);
+        }
+
+        function updateDropIndicator() {
+            const container = document.getElementById('drop-indicator-dots');
+            container.innerHTML = '';
+            for (let i = 0; i < MAX_MISSED_SHOTS; i++) {
+                const dot = document.createElement('div');
+                dot.className = `w-2.5 h-2.5 rounded-full transition-all ${
+                    i < (MAX_MISSED_SHOTS - missedShots) ? 'bg-orange-400 shadow-[0_0_6px_#f97316]' : 'bg-purple-950'
+                }`;
+                container.appendChild(dot);
+            }
+        }
+
+        // Aim Pointer Update in 3D
+        function handlePointerMove(e) {
+            if (isShooting || isPaused || isGameOver) return;
+            const rect = renderer.domElement.getBoundingClientRect();
+            const mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            const mouseY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+            const angle = Math.atan2(mouseX * 15, (mouseY + 1) * 15);
+            const clampedAngle = THREE.MathUtils.clamp(angle, -Math.PI / 3, Math.PI / 3);
+            cannonGroup.rotation.z = -clampedAngle;
+        }
+
+        function shootBubble() {
+            if (isShooting || !activeBubble || isGameOver || isPaused) return;
+
+            audio.init();
+            audio.playShoot();
+            isShooting = true;
+
+            const speed = 0.9;
+            const aimAngle = -cannonGroup.rotation.z + Math.PI / 2;
+            activeBubble.vx = Math.cos(aimAngle) * speed;
+            activeBubble.vy = Math.sin(aimAngle) * speed;
+            activeBubble.isMoving = true;
+        }
+
+        function update3DPhysics() {
+            if (!activeBubble || !activeBubble.isMoving) return;
+
+            const SUB_STEPS = 6;
+            const subVx = activeBubble.vx / SUB_STEPS;
+            const subVy = activeBubble.vy / SUB_STEPS;
+            const leftBound = -BOARD_WIDTH_3D / 2 + BUBBLE_RADIUS_3D;
+            const rightBound = BOARD_WIDTH_3D / 2 - BUBBLE_RADIUS_3D;
+
+            for (let step = 0; step < SUB_STEPS; step++) {
+                activeBubble.x += subVx;
+                activeBubble.y += subVy;
+
+                if (activeBubble.x <= leftBound) {
+                    activeBubble.x = leftBound;
+                    activeBubble.vx = -activeBubble.vx;
+                } else if (activeBubble.x >= rightBound) {
+                    activeBubble.x = rightBound;
+                    activeBubble.vx = -activeBubble.vx;
+                }
+
+                if (activeBubble.y >= 10) {
+                    snapBubbleToGrid();
+                    return;
+                }
+
+                for (let r = 0; r < grid.length; r++) {
+                    if (!grid[r]) continue;
+                    for (let c = 0; c < grid[r].length; c++) {
+                        const b = grid[r][c];
+                        if (b) {
+                            const dist = Math.hypot(activeBubble.x - b.x, activeBubble.y - b.y);
+                            if (dist <= BUBBLE_RADIUS_3D * 1.85) {
+                                snapBubbleToGrid();
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (activeMesh) {
+                activeMesh.position.set(activeBubble.x, activeBubble.y, 0);
+            }
+        }
+
+        function snapBubbleToGrid() {
+            let bestDist = Infinity;
+            let bestR = 0;
+            let bestC = 0;
+
+            for (let r = 0; r < GRID_ROWS; r++) {
+                const cols = r % 2 === 1 ? GRID_COLS - 1 : GRID_COLS;
+                for (let c = 0; c < cols; c++) {
+                    if (!grid[r][c]) {
+                        const pos = getGrid3DPos(r, c);
+                        const dist = Math.hypot(activeBubble.x - pos.x, activeBubble.y - pos.y);
+                        if (dist < bestDist) {
+                            bestDist = dist;
+                            bestR = r;
+                            bestC = c;
+                        }
+                    }
+                }
+            }
+
+            const snappedPos = getGrid3DPos(bestR, bestC);
+            const snappedMesh = createBubbleMesh(activeBubble.type);
+            snappedMesh.position.set(snappedPos.x, snappedPos.y, snappedPos.z);
+            scene.add(snappedMesh);
+
+            grid[bestR][bestC] = {
+                row: bestR,
+                col: bestC,
+                x: snappedPos.x,
+                y: snappedPos.y,
+                type: activeBubble.type,
+                mesh: snappedMesh
+            };
+
+            if (activeMesh) scene.remove(activeMesh);
+            activeBubble = null;
+            isShooting = false;
+
+            processMatches(bestR, bestC);
+        }
+
+        function processMatches(r, c) {
+            const popped = handlePopLogic(r, c);
+            if (popped.length > 0) {
+                audio.playPop();
+                score += popped.length * 100;
+                updateScoreUI();
+                dropFloatingBubbles();
+            } else {
+                missedShots++;
+                updateDropIndicator();
+                if (missedShots >= MAX_MISSED_SHOTS) {
+                    pushNewRow();
+                    missedShots = 0;
+                    updateDropIndicator();
+                }
+            }
+
+            checkGameOverOrWin();
+            if (!isGameOver) resetShooterBubbles();
+        }
+
+        function getNeighbors(r, c) {
+            const neighbors = [];
+            const isOdd = r % 2 === 1;
+            const offsets = isOdd ? [
+                [-1, 0], [-1, 1], [0, -1], [0, 1], [1, 0], [1, 1]
+            ] : [
+                [-1, -1], [-1, 0], [0, -1], [0, 1], [1, -1], [1, 0]
+            ];
+
+            for (const [dr, dc] of offsets) {
+                const nr = r + dr;
+                const nc = c + dc;
+                if (nr >= 0 && nr < GRID_ROWS && grid[nr]) {
+                    const cols = nr % 2 === 1 ? GRID_COLS - 1 : GRID_COLS;
+                    if (nc >= 0 && nc < cols && grid[nr][nc]) {
+                        neighbors.push(grid[nr][nc]);
+                    }
+                }
+            }
+            return neighbors;
+        }
+
+        function handlePopLogic(startR, startC) {
+            const target = grid[startR][startC];
+            if (!target) return [];
+
+            if (target.type.id === 99) {
+                audio.playBomb();
+                const neighbors = getNeighbors(startR, startC);
+                neighbors.push(target);
+                neighbors.forEach(b => remove3DBubble(b.row, b.col));
+                return neighbors;
+            }
+
+            const matches = [];
+            const queue = [target];
+            const visited = new Set();
+            visited.add(`${startR},${startC}`);
+
+            while (queue.length > 0) {
+                const curr = queue.shift();
+                matches.push(curr);
+
+                for (const n of getNeighbors(curr.row, curr.col)) {
+                    const key = `${n.row},${n.col}`;
+                    if (!visited.has(key)) {
+                        visited.add(key);
+                        if (n.type.id === target.type.id || target.type.id === 100 || n.type.id === 100) {
+                            queue.push(n);
+                        }
+                    }
+                }
+            }
+
+            if (matches.length >= 3) {
+                matches.forEach(b => remove3DBubble(b.row, b.col));
+                return matches;
+            }
+            return [];
+        }
+
+        function remove3DBubble(r, c) {
+            if (grid[r] && grid[r][c]) {
+                const b = grid[r][c];
+                create3DPopParticles(b.x, b.y, b.type);
+                scene.remove(b.mesh);
+                grid[r][c] = null;
+            }
+        }
+
+        function create3DPopParticles(x, y, type) {
+            for (let i = 0; i < 12; i++) {
+                const pGeo = new THREE.SphereGeometry(0.15, 8, 8);
+                const pMat = new THREE.MeshBasicMaterial({ color: type.color });
+                const pMesh = new THREE.Mesh(pGeo, pMat);
+                pMesh.position.set(x, y, 0);
+
+                const pVel = new THREE.Vector3(
+                    (Math.random() - 0.5) * 0.4,
+                    (Math.random() - 0.5) * 0.4,
+                    (Math.random() - 0.5) * 0.4
+                );
+
+                scene.add(pMesh);
+                particles3D.push({ mesh: pMesh, vel: pVel, life: 1 });
+            }
+        }
+
+        function update3DParticles() {
+            for (let i = particles3D.length - 1; i >= 0; i--) {
+                const p = particles3D[i];
+                p.mesh.position.add(p.vel);
+                p.life -= 0.04;
+                p.mesh.scale.multiplyScalar(0.94);
+
+                if (p.life <= 0) {
+                    scene.remove(p.mesh);
+                    particles3D.splice(i, 1);
+                }
+            }
+        }
+
+        function dropFloatingBubbles() {
+            const visited = new Set();
+            const queue = [];
+
+            if (grid[0]) {
+                for (let c = 0; c < grid[0].length; c++) {
+                    if (grid[0][c]) {
+                        queue.push(grid[0][c]);
+                        visited.add(`0,${c}`);
+                    }
+                }
+            }
+
+            while (queue.length > 0) {
+                const curr = queue.shift();
+                for (const n of getNeighbors(curr.row, curr.col)) {
+                    const key = `${n.row},${n.col}`;
+                    if (!visited.has(key)) {
+                        visited.add(key);
+                        queue.push(n);
+                    }
+                }
+            }
+
+            for (let r = 0; r < GRID_ROWS; r++) {
+                if (!grid[r]) continue;
+                for (let c = 0; c < grid[r].length; c++) {
+                    if (grid[r][c] && !visited.has(`${r},${c}`)) {
+                        score += 150;
+                        remove3DBubble(r, c);
+                    }
+                }
+            }
+            updateScoreUI();
+        }
+
+        function pushNewRow() {
+            for (let r = GRID_ROWS - 1; r > 0; r--) {
+                grid[r] = grid[r - 1];
+                if (grid[r]) {
+                    for (let c = 0; c < grid[r].length; c++) {
+                        if (grid[r][c]) {
+                            grid[r][c].row = r;
+                            const pos = getGrid3DPos(r, c);
+                            grid[r][c].x = pos.x;
+                            grid[r][c].y = pos.y;
+                            grid[r][c].mesh.position.set(pos.x, pos.y, pos.z);
+                        }
+                    }
+                }
+            }
+
+            grid[0] = [];
+            for (let c = 0; c < GRID_COLS; c++) {
+                const randomType = BUBBLE_TYPES[Math.floor(Math.random() * BUBBLE_TYPES.length)];
+                const pos = getGrid3DPos(0, c);
+                const mesh = createBubbleMesh(randomType);
+                mesh.position.set(pos.x, pos.y, pos.z);
+                scene.add(mesh);
+                grid[0][c] = { row: 0, col: c, x: pos.x, y: pos.y, type: randomType, mesh: mesh };
+            }
+        }
+
+        function checkGameOverOrWin() {
+            let hasBubbles = false;
+            let breached = false;
+
+            for (let r = 0; r < GRID_ROWS; r++) {
+                if (!grid[r]) continue;
+                for (let c = 0; c < grid[r].length; c++) {
+                    if (grid[r][c]) {
+                        hasBubbles = true;
+                        if (r >= GRID_ROWS - 2) breached = true;
+                    }
+                }
+            }
+
+            if (breached) {
+                audio.playGameOver();
+                triggerGameOver(false);
+            } else if (!hasBubbles) {
+                audio.playWin();
+                triggerGameOver(true);
+            }
+        }
+
+        function updateScoreUI() {
+            scoreDisplay.textContent = score.toLocaleString();
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('spooky_pop_highscore', highScore);
+                gameHighscore.textContent = highScore.toLocaleString();
+                landingHighscore.textContent = highScore.toLocaleString();
+            }
+        }
+
+        function triggerGameOver(isWin) {
+            isGameOver = true;
+            document.getElementById('modal-title').textContent = isWin ? 'PARTY VICTORY!' : 'GAME OVER!';
+            document.getElementById('modal-subtitle').textContent = isWin ? '通關成功！派對大成功！' : '泡泡觸底囉！再試一次吧！';
+            document.getElementById('modal-spooky-icon').textContent = isWin ? '🎉' : '🎈';
+            document.getElementById('modal-final-score').textContent = score.toLocaleString();
+            document.getElementById('modal-best-score').textContent = highScore.toLocaleString();
+            gameOverModal.classList.remove('hidden');
+        }
+
+        function startNewGame() {
+            score = 0;
+            missedShots = 0;
+            isGameOver = false;
+            isPaused = false;
+            isShooting = false;
+            updateScoreUI();
+            updateDropIndicator();
+            initGrid();
+            resetShooterBubbles();
+            gameOverModal.classList.add('hidden');
+        }
+
+        // Render Loop
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            if (!isPaused && !isGameOver) {
+                update3DPhysics();
+                update3DParticles();
+            }
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
+        }
+
+        // --- EVENT LISTENERS ---
+        document.getElementById('start-game-btn').addEventListener('click', () => {
+            landingPage.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                landingPage.classList.add('hidden');
+                gameContainer.classList.remove('hidden');
+                if (!renderer) {
+                    initThreeJS();
+                    animate3D();
+                }
+                startNewGame();
+                onWindowResize();
+            }, 500);
+        });
+
+        document.getElementById('back-to-menu-btn').addEventListener('click', () => {
+            gameContainer.classList.add('hidden');
+            landingPage.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+        });
+
+        container3D.addEventListener('pointermove', handlePointerMove);
+        container3D.addEventListener('pointerdown', shootBubble);
+
+        document.getElementById('swap-btn').addEventListener('click', () => {
+            if (isShooting || !activeBubble || !nextBubble) return;
+            const tempType = activeBubble.type;
+            activeBubble.type = nextBubble.type;
+            nextBubble.type = tempType;
+
+            if (activeMesh) scene.remove(activeMesh);
+            if (nextMesh) scene.remove(nextMesh);
+
+            activeMesh = createBubbleMesh(activeBubble.type);
+            activeMesh.position.set(activeBubble.x, activeBubble.y, 0);
+            scene.add(activeMesh);
+
+            nextMesh = createBubbleMesh(nextBubble.type);
+            nextMesh.scale.set(0.6, 0.6, 0.6);
+            nextMesh.position.set(-5, -11.5, 0);
+            scene.add(nextMesh);
+        });
+
+        document.getElementById('info-btn').addEventListener('click', () => instructionsModal.classList.remove('hidden'));
+        document.getElementById('close-instructions').addEventListener('click', () => instructionsModal.classList.add('hidden'));
+        document.getElementById('got-it-btn').addEventListener('click', () => instructionsModal.classList.add('hidden'));
+
+        document.getElementById('modal-restart-btn').addEventListener('click', startNewGame);
+        document.getElementById('modal-menu-btn').addEventListener('click', () => {
+            gameOverModal.classList.add('hidden');
+            gameContainer.classList.add('hidden');
+            landingPage.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+        });
+
+        const toggleSound = () => {
+            audio.muted = !audio.muted;
+            const iconName = audio.muted ? 'volume-x' : 'volume-2';
+            document.getElementById('sound-icon').setAttribute('data-lucide', iconName);
+            document.getElementById('in-game-sound-icon').setAttribute('data-lucide', iconName);
+            lucide.createIcons();
+        };
+
+        document.getElementById('sound-toggle-btn').addEventListener('click', toggleSound);
+        document.getElementById('in-game-sound-btn').addEventListener('click', toggleSound);
+    </script>
+</body>
+</html>
